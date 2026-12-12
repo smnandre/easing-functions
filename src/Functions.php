@@ -168,9 +168,9 @@ final readonly class Functions
         $c2 = $c1 * 1.525;
         if ($x < 0.5) {
             return (pow(2 * $x, 2) * ((($c2 + 1) * 2 * $x) - $c2)) / 2;
-        } else {
-            return (pow(2 * $x - 2, 2) * ((($c2 + 1) * ($x * 2 - 2)) + $c2) + 2) / 2;
         }
+
+        return (pow(2 * $x - 2, 2) * ((($c2 + 1) * ($x * 2 - 2)) + $c2) + 2) / 2;
     }
 
     public static function easeInElastic(float $x): float
@@ -210,9 +210,9 @@ final readonly class Functions
         $c5 = (2 * pi()) / 4.5;
         if ($x < 0.5) {
             return -(pow(2, 20 * $x - 10) * sin((20 * $x - 11.125) * $c5)) / 2;
-        } else {
-            return (pow(2, -20 * $x + 10) * sin((20 * $x - 11.125) * $c5)) / 2 + 1;
         }
+
+        return (pow(2, -20 * $x + 10) * sin((20 * $x - 11.125) * $c5)) / 2 + 1;
     }
 
     private static function bounceOut(float $x): float
@@ -230,10 +230,9 @@ final readonly class Functions
             $x = $x - (2.25 / $d1);
 
             return $n1 * $x * $x + 0.9375;
-        } else {
-            $x = $x - (2.625 / $d1);
-
-            return $n1 * $x * $x + 0.984375;
         }
+        $x = $x - (2.625 / $d1);
+
+        return $n1 * $x * $x + 0.984375;
     }
 }
